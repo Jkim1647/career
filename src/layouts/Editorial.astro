@@ -1,0 +1,60 @@
+---
+import '../styles/resume.css';
+import { withBase } from '../lib/inline';
+
+interface Props {
+  title: string;
+  description: string;
+  /** 연락처가 실린 페이지라 기본값은 검색 색인 제외. */
+  noindex?: boolean;
+}
+
+const { title, description, noindex = true } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#FAFAF8" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+  </head>
+  <body>
+    <slot />
+    <script>
+      // 다이어그램이 있는 페이지에서만 mermaid를 불러온다.
+      const nodes = document.querySelectorAll<HTMLElement>('.mermaid');
+      if (nodes.length > 0) {
+        const { default: mermaid } = await import('mermaid');
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          securityLevel: 'strict',
+          fontFamily: 'Pretendard, Apple SD Gothic Neo, sans-serif',
+          themeVariables: {
+            primaryColor: '#f6f5f1',
+            primaryTextColor: '#1c1c1a',
+            primaryBorderColor: '#1a365d',
+            lineColor: '#1a365d',
+            secondaryColor: '#fafaf8',
+            tertiaryColor: '#ffffff',
+            fontSize: '15px',
+          },
+        });
+        await mermaid.run({ nodes });
+      }
+    </script>
+  </body>
+</html>

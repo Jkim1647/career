@@ -1,0 +1,24 @@
+---
+import { NOTE_PREFIX, richText } from '../lib/inline';
+
+interface Props {
+  lines: string[];
+}
+
+const { lines } = Astro.props;
+---
+
+<li>
+  {
+    lines.map((line, index) =>
+      index === 0 ? (
+        <span class="item-title" set:html={richText(line)} />
+      ) : (
+        <span
+          class:list={['item-detail', { 'item-note': line.trimStart().startsWith(NOTE_PREFIX) }]}
+          set:html={richText(line)}
+        />
+      )
+    )
+  }
+</li>

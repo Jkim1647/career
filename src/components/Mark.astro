@@ -1,0 +1,20 @@
+---
+import { logos, type LogoName } from '../lib/logos';
+
+interface Props {
+  name: LogoName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const { image, alt } = logos[name];
+---
+
+<img
+  class:list={['ci', className]}
+  src={image.src}
+  alt={alt}
+  width={image.width}
+  height={image.height}
+  loading="lazy"
+/>

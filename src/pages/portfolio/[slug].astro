@@ -1,0 +1,71 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { richText, withBase } from '../../lib/inline';
+import Editorial from '../../layouts/Editorial.astro';
+import Icon from '../../components/Icon.astro';
+import Mark from '../../components/Mark.astro';
+
+export async function getStaticPaths() {
+  const items = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+  return items.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: items[index - 1], next: items[index + 1] },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'portfolio'>;
+  prev?: CollectionEntry<'portfolio'>;
+  next?: CollectionEntry<'portfolio'>;
+}
+
+const { entry, prev, next } = Astro.props;
+
+const headings = [
+  ['overview', '개요'],
+  ['stack', '환경·구조'],
+  ['problem', '핵심 문제'],
+  ['decision', '한 일'],
+  ['outcome', '결과·검증'],
+  ['scope', '측정 범위·한계'],
+  ['retro', '회고'],
+] as const;
+---
+
+<Editorial title={`${entry.data.title} | 포트폴리오`} description={entry.data.role}>
+  <main class="page case">
+    <p class="kicker"><a href={withBase('portfolio/')}>포트폴리오</a></p>
+    <header class="case-head">
+      {entry.data.logo && <Mark name={entry.data.logo} class="ci-head" />}
+      <h1 class="project-title">
+        {!entry.data.logo && entry.data.icon && <Icon name={entry.data.icon} />}
+        <span>{entry.data.title}</span>
+      </h1>
+      <p class="meta">{entry.data.role}</p>
+    </header>
+    {
+      headings.map(([key, label]) => {
+        const paragraphs = entry.data.sections[key];
+        if (!paragraphs || paragraphs.length === 0) return null;
+        return (
+          <section>
+            <h2>{label}</h2>
+            {paragraphs.map((paragraph) => (
+              <p class:list={{ note: key === 'scope' }} set:html={richText(paragraph)} />
+            ))}
+            {key === 'stack' && entry.data.diagram && (
+              <figure class="diagram">
+                <pre class="mermaid">{entry.data.diagram}</pre>
+                {entry.data.diagramCaption && <figcaption>{entry.data.diagramCaption}</figcaption>}
+              </figure>
+            )}
+          </section>
+        );
+      })
+    }
+    <nav class="case-nav" aria-label="포트폴리오 이동">
+      {prev ? <a href={withBase(`portfolio/${prev.id}/`)}>← {prev.data.title}</a> : <span />}
+      {next ? <a href={withBase(`portfolio/${next.id}/`)}>{next.data.title} →</a> : <span />}
+    </nav>
+  </main>
+</Editorial>

@@ -1,0 +1,28 @@
+---
+import type { IconName } from '../lib/icons';
+import type { LogoName } from '../lib/logos';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+import ProjectItem from './ProjectItem.astro';
+
+interface Props {
+  title: string;
+  meta: string;
+  icon?: IconName;
+  logo?: LogoName;
+  items: { lines: string[] }[];
+}
+
+const { title, meta, icon, logo, items } = Astro.props;
+---
+
+<article class="project">
+  <h3 class="project-title">
+    {logo ? <Mark name={logo} class="ci-inline" /> : icon && <Icon name={icon} />}
+    <span>{title}</span>
+  </h3>
+  <p class="meta">{meta}</p>
+  <ul>
+    {items.map((item) => <ProjectItem lines={item.lines} />)}
+  </ul>
+</article>

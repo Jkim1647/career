@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import { withBase } from '../../lib/inline';
+import Editorial from '../../layouts/Editorial.astro';
+import Icon from '../../components/Icon.astro';
+import Mark from '../../components/Mark.astro';
+
+const items = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Editorial
+  title="포트폴리오 | 김진영"
+  description="김진영 포트폴리오. 통합사원증 운영, 서버 이관, 수련회 시스템, 개인 리팩토링, AI Challenge, 기능경기대회."
+>
+  <main class="page">
+    <header>
+      <p class="kicker"><a href={withBase('resume/enterprise/')}>이력서</a></p>
+      <h1>포트폴리오</h1>
+      <p class="role">문제, 한 일, 결과, 측정 범위를 같은 순서로 적었습니다.</p>
+    </header>
+    <ol class="cards">
+      {
+        items.map((item) => (
+          <li>
+            <a class="card" href={withBase(`portfolio/${item.id}/`)}>
+              {item.data.logo ? (
+                <Mark name={item.data.logo} />
+              ) : item.data.icon ? (
+                <Icon name={item.data.icon} />
+              ) : (
+                <span />
+              )}
+              <span class="card-title">{item.data.title}</span>
+              <span class="meta">{item.data.role}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </main>
+</Editorial>

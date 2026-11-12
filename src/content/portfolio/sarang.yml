@@ -1,0 +1,36 @@
+title: "수련회 시스템 대량 출력"
+order: 3
+icon: backend
+logo: sarang
+role: "수련회 통합 관리 시스템 · 7인 전산팀 백엔드 · 2025.04.~07. · 참가자 약 1,500명"
+diagram: |
+  flowchart TB
+    subgraph QR[QR 발급]
+      direction LR
+      Q[QR 합성·발급] --> S3[(S3 저장)] --> CF[CloudFront 제공]
+    end
+    subgraph LB[라벨 출력]
+      direction LR
+      R[라벨 요청] --> P[브라우저 풀] --> L[동시성 제어] --> J[JPEG] --> Z[ZIP]
+    end
+    QR ~~~ LB
+diagramCaption: "직접 구현한 QR 발급과 라벨 대량 출력의 흐름입니다."
+sections:
+  overview:
+    - "약 1,500명이 참가한 수련회의 관리 시스템에서 **7인 전산팀의 백엔드**를 맡았습니다."
+    - "QR 발급, 조 데이터 관리 API, Excel·라벨 대량 출력을 직접 구현했습니다."
+  stack:
+    - "Node.js · Express · TypeScript · PostgreSQL · AWS EC2·S3·CloudFront · Puppeteer · ExcelJS를 사용했습니다."
+    - "QR은 합성·발급 후 S3에 저장하고 CloudFront로 제공합니다. 재요청 시 기존 QR을 재사용하고, 템플릿 위치는 DB 좌표로 관리합니다."
+  problem:
+    - "라벨 이미지를 만들 때마다 브라우저를 반복 실행하는 구조라 대량 출력이 느렸습니다."
+    - "행사 일주일 전, 로컬에서는 되던 이미지 생성이 **EC2에서만 실패**했습니다."
+  decision:
+    - "Puppeteer 브라우저 풀을 재사용하고 p-limit로 동시성을 제어했으며, 출력 이미지를 JPEG로 바꿨습니다. 병목 분석은 ChatGPT와 함께 했고 동시성 값은 실험으로 정했습니다."
+    - "EC2 장애는 Chromium 실행 경로·sandbox 옵션·타임아웃을 점검하고, 일부 작업 실패를 구분하도록 처리 범위를 바꿨습니다."
+    - "조 데이터 조회·수정 API와 Excel 내보내기는 리더·학년·이름 기준으로 출력을 정렬했습니다."
+  outcome:
+    - "개선 후 전체 ZIP 생성 **약 22.8초**를 확인했습니다(본인 측정)."
+    - "실제 행사 전 운영 서버에서 이미지 생성이 정상 동작하는 것을 확인했습니다. 본인 커밋은 57개(머지 20개 포함)입니다."
+  scope:
+    - "약 22.8초는 개선 후 전체 배치 측정입니다. GBS 건당 약 1초와 범위가 다르며, 개선 전 동일 조건 원본 로그가 없어 개선율을 계산하지 않습니다."

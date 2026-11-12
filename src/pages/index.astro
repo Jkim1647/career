@@ -1,0 +1,22 @@
+---
+import { withBase } from '../lib/inline';
+
+// 기본 이력서. 회사별 이력서를 대표로 걸려면 slug만 바꾼다.
+const target = withBase('resume/enterprise/');
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>김진영</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+  </head>
+  <body>
+    <p><a href={target}>이력서로 이동합니다.</a></p>
+  </body>
+</html>

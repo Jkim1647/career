@@ -1,0 +1,679 @@
+:root {
+  color-scheme: light;
+  --bg: #fafaf8;
+  --paper: #ffffff;
+  --ink: #1c1c1a;
+  --muted: #5f5e58;
+  --line: #e6e4dc;
+  --navy: #1a365d;
+  --measure: 42rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #e4eaf3;
+  color: var(--ink);
+}
+
+.page {
+  max-width: var(--measure);
+  margin: 2.75rem auto 4.5rem;
+  padding: 2.7rem 2.45rem 3.2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+header {
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--navy);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.role {
+  margin: 0.4rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0.85rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  white-space: nowrap;
+}
+
+.contact-item:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.45rem;
+  color: #9a9890;
+}
+
+.contact a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: rgba(26, 54, 93, 0.35);
+  text-underline-offset: 0.18em;
+}
+
+.contact a[href^="tel:"] {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration-color: var(--navy);
+}
+
+.icon {
+  display: block;
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  color: var(--navy);
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 2.9rem 0 0.95rem;
+  padding-bottom: 0.32rem;
+  border-bottom: 1px solid var(--navy);
+  color: var(--navy);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.section-heading .icon {
+  width: 0.92rem;
+  height: 0.92rem;
+}
+
+.introduce p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.introduce p + p {
+  margin-top: 0.95rem;
+}
+
+.introduce p:first-of-type {
+  font-size: 1.08rem;
+  line-height: 1.62;
+}
+
+.project + .project {
+  margin-top: 2.15rem;
+  padding-top: 1.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.project-title .icon {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+/* 기관 가로형 CI. 원본 비율을 지키고 높이만 맞춘다. */
+.ci {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* 로고마다 비율이 달라 같은 상자 안에 맞춰 넣는다. 가로로 긴 HDS도 다른 로고와 같은 무게로 보인다. */
+/* 이력서 프로젝트 제목 옆 로고. 제목 글자 높이에 맞춘 같은 상자. */
+.ci-inline {
+  width: 2.1rem;
+  height: 1.35rem;
+}
+
+.ci-head {
+  width: 3.6rem;
+  height: 2.4rem;
+  margin-bottom: 0.75rem;
+  object-position: left center;
+}
+
+.meta {
+  margin: 0.3rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.15rem;
+}
+
+li {
+  margin: 0.42rem 0;
+  padding-left: 0.18rem;
+}
+
+li::marker {
+  color: var(--navy);
+}
+
+.line {
+  display: block;
+}
+
+.project > ul > li {
+  margin: 1rem 0 1.15rem;
+}
+
+.item-title {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+
+.item-detail {
+  display: block;
+  margin-top: 0.22rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.item-title + .item-detail {
+  margin-top: 0.38rem;
+}
+
+.item-detail strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 측정 범위·팀 성과 구분 같은 제한 문구. 지우지 말고 작게 둔다. */
+.item-note {
+  margin-top: 0.42rem;
+  color: #6f6d66;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+strong {
+  font-weight: 700;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+  column-gap: 2.15rem;
+  align-items: start;
+}
+
+.career > li {
+  margin: 0.7rem 0 0.85rem;
+}
+
+.career-title {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.career ul {
+  margin-top: 0.15rem;
+}
+
+.career ul ul {
+  margin-top: 0.1rem;
+  margin-bottom: 0.15rem;
+}
+
+.creds p {
+  margin: 0.28rem 0;
+  line-height: 1.55;
+}
+
+.awards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 2.15rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awards li {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.awards li::marker {
+  content: none;
+}
+
+.award-date {
+  grid-row: span 2;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.award-detail {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.stack {
+  margin: 0.15rem 0 0;
+}
+
+.stack div + div {
+  margin-top: 0.7rem;
+}
+
+.stack dt {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  margin: 0;
+  color: var(--navy);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.stack dt .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.stack dd {
+  margin: 0.4rem 0 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  margin: 0;
+  padding: 0.14rem 0.55rem;
+  border: 1px solid #e3e0d8;
+  border-radius: 999px;
+  background: #f6f5f1;
+  color: #2c2b28;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.chips li::marker {
+  content: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* ---------- portfolio ---------- */
+
+.kicker {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.kicker a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.kicker a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.cards {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+}
+
+.cards > li {
+  margin: 0;
+  padding: 0;
+}
+
+.cards > li::marker {
+  content: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.12rem;
+  align-items: center;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards > li:last-child .card {
+  border-bottom: 1px solid var(--line);
+}
+
+.card .ci {
+  grid-row: span 2;
+  justify-self: center;
+  width: 3.2rem;
+  height: 2.1rem;
+}
+
+.card .icon {
+  grid-row: span 2;
+  justify-self: center;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.card:hover .card-title {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.card .meta {
+  margin: 0;
+}
+
+.case section p {
+  margin: 0.7rem 0;
+}
+
+.case-head {
+  margin-bottom: 0.4rem;
+}
+
+.case-head h1 {
+  font-size: 1.85rem;
+}
+
+.case-head .meta {
+  margin-top: 0.45rem;
+}
+
+.case .note {
+  color: #6f6d66;
+  font-size: 0.9rem;
+}
+
+.case-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.case-nav a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.case-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.diagram {
+  margin: 1rem 0 0.4rem;
+  padding: 0.85rem 0.6rem 0.55rem;
+  border: 1px solid var(--line);
+  background: #fcfcfa;
+  overflow-x: auto;
+}
+
+.diagram .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  background: transparent;
+}
+
+.diagram figcaption {
+  margin: 0.55rem 0.35rem 0.15rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+@media screen and (max-width: 760px) {
+  body {
+    font-size: 15.5px;
+  }
+
+  .page {
+    margin: 0 auto;
+    padding: 1.55rem 1rem 2.8rem;
+    border: none;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .split,
+  .awards {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.48;
+  }
+
+  .page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  h1 {
+    font-size: 18pt;
+  }
+
+  h2 {
+    margin-top: 10pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .project + .project {
+    margin-top: 8pt;
+    padding-top: 6pt;
+  }
+
+  .project > ul > li {
+    margin: 0.28rem 0 0.4rem;
+  }
+
+  .item-title + .item-detail,
+  .item-detail + .item-detail {
+    margin-top: 0.08rem;
+  }
+
+  .item-note {
+    margin-top: 0.16rem;
+    color: #4e4d48;
+    font-size: 9pt;
+  }
+
+  .section-heading .icon,
+  .stack dt .icon,
+  .contact .icon,
+  .project-title .icon {
+    display: none;
+  }
+
+  .ci-inline {
+    width: 1.6rem;
+    height: 1rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .item-title {
+    font-size: 10.5pt;
+  }
+
+  .item-detail {
+    color: #3c3b37;
+    font-size: 9.5pt;
+  }
+
+  .chips {
+    display: block;
+    margin: 0.05rem 0 0;
+  }
+
+  .chips li {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  .chips li:not(:last-child)::after {
+    content: ", ";
+  }
+
+  .project + .project,
+  .career > li,
+  .project li,
+  .stack div,
+  .creds p,
+  .awards li {
+    break-inside: avoid;
+  }
+
+  .awards {
+    gap: 0.2rem 8mm;
+  }
+
+  .award-date,
+  .award-detail {
+    font-size: 9pt;
+  }
+
+  h2,
+  h3,
+  .meta,
+  .item-title {
+    break-after: avoid;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.88fr);
+    column-gap: 8mm;
+  }
+
+  .case-nav,
+  .kicker {
+    display: none;
+  }
+}

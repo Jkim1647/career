@@ -1,0 +1,80 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { richText } from '../../lib/inline';
+import Editorial from '../../layouts/Editorial.astro';
+import ResumeHeader from '../../components/ResumeHeader.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProjectBlock from '../../components/ProjectBlock.astro';
+import CareerList from '../../components/CareerList.astro';
+import TechStack from '../../components/TechStack.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('resume');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'resume'>;
+}
+
+const resume = Astro.props.entry.data;
+---
+
+<Editorial title={`${resume.name} | ${resume.role}`} description={resume.description}>
+  <main class="page">
+    <ResumeHeader
+      name={resume.name}
+      role={resume.role}
+      email={resume.email}
+      phone={resume.phone}
+      github={resume.github}
+      githubLabel={resume.githubLabel}
+    />
+
+    <section id="introduce" class="introduce" aria-labelledby="introduce-heading">
+      <SectionHeading id="introduce-heading" label="Introduce" icon="introduce" />
+      {resume.introduce.map((paragraph) => <p set:html={richText(paragraph)} />)}
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <SectionHeading id="projects-heading" label="Experience & Projects" icon="projects" />
+      {resume.projects.map((project) => <ProjectBlock {...project} />)}
+    </section>
+
+    <div class="split">
+      <section id="career" aria-labelledby="career-heading">
+        <SectionHeading id="career-heading" label="Career and Education" icon="career" />
+        <CareerList items={resume.career} />
+      </section>
+
+      <div class="split-side">
+        <section id="certificates" aria-labelledby="certificates-heading">
+          <SectionHeading id="certificates-heading" label="Certificates & Language" icon="cert" />
+          <div class="creds">
+            {resume.certificates.map((line) => <p set:html={richText(line)} />)}
+          </div>
+        </section>
+
+        <section id="stack" aria-labelledby="stack-heading">
+          <SectionHeading id="stack-heading" label="Tech Stack" icon="stack" />
+          <TechStack items={resume.stack} />
+        </section>
+      </div>
+    </div>
+
+    <section id="awards" aria-labelledby="awards-heading">
+      <SectionHeading id="awards-heading" label="Awards" icon="cert" />
+      <ul class="awards">
+        {
+          resume.awards.map((award) => (
+            <li>
+              <span class="award-date">{award.date}</span>
+              <span class="award-title" set:html={richText(award.title)} />
+              {award.detail && <span class="award-detail">{award.detail}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+</Editorial>
