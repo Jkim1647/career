@@ -3,6 +3,11 @@ order: 5
 icon: agent
 logo: ssafy
 role: "5인 팀 · 실험 설계·데이터 검수·앙상블 · 2026.09. · 팀 Private 2위 / 217팀"
+cover:
+  src: "../../assets/covers/aichal-tasks.png"
+  alt: "대회 문제 예시 세 개. 표지판·메뉴판·지하철 출구 안내판 사진과 4지선다 질문, 정답, 모델 8개 중 맞힌 수가 난이도(쉬움·보통·어려움)별로 정리돼 있다."
+  caption: "과제 — 사진 속 글자를 읽고 4지선다에 답하는 VQA. 실제 문제 예시와 모델 8개의 정답 수"
+  crop: false
 sections:
   overview:
     - "5인 팀에서 **실험 설계·데이터 검수·앙상블**을 맡았습니다. 팀 최종 성적은 Private 2위 / 217팀(0.98093)입니다."

@@ -52,12 +52,23 @@ const paragraphs = z.array(text).min(1);
 
 const portfolio = defineCollection({
   loader: glob({ pattern: '*.yml', base: './src/content/portfolio' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: text,
     order: z.number().int().positive(),
     icon,
     logo: z.enum(logoNames).optional(),
     role: text,
+    // 대표 이미지. src는 yml 파일 기준 상대 경로, position은 3:2로 자를 때 남길 위치(CSS object-position).
+    cover: z
+      .object({
+        src: image(),
+        alt: text,
+        caption: z.string().optional(),
+        position: z.string().optional(),
+        // false면 3:2로 자르지 않고 원본 비율 그대로 보여 준다(설명 그림처럼 잘리면 안 되는 이미지).
+        crop: z.boolean().default(true),
+      })
+      .optional(),
     diagram: z.string().optional(),
     diagramCaption: z.string().optional(),
     sections: z.object({

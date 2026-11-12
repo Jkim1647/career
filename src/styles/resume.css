@@ -500,6 +500,32 @@ a:focus-visible {
   text-underline-offset: 0.16em;
 }
 
+.cover {
+  margin: 1.4rem 0 0.4rem;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #fcfcfa;
+}
+
+.cover-full img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.cover figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
 .diagram {
   margin: 1rem 0 0.4rem;
   padding: 0.85rem 0.6rem 0.55rem;

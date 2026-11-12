@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import { richText, withBase } from '../../lib/inline';
 import Editorial from '../../layouts/Editorial.astro';
 import Icon from '../../components/Icon.astro';
@@ -43,6 +44,20 @@ const headings = [
       </h1>
       <p class="meta">{entry.data.role}</p>
     </header>
+    {
+      entry.data.cover && (
+        <figure class:list={['cover', { 'cover-full': !entry.data.cover.crop }]}>
+          <Image
+            src={entry.data.cover.src}
+            alt={entry.data.cover.alt}
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 760px) 100vw, 42rem"
+            style={entry.data.cover.position ? `object-position: ${entry.data.cover.position}` : undefined}
+          />
+          {entry.data.cover.caption && <figcaption>{entry.data.cover.caption}</figcaption>}
+        </figure>
+      )
+    }
     {
       headings.map(([key, label]) => {
         const paragraphs = entry.data.sections[key];
